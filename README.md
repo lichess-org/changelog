@@ -1,10 +1,27 @@
+# Changelog Generator
+
+For activity across all [lichess-org](https://github.com/lichess-org) repositories
+
+## Development
+
+### Setup
+
 ```bash
 devenv shell
 
 bun install
+```
+
+### To generate from the command line
+
+```bash
 bun run index.ts --from 2026-05-01 --to 2026-05-31
 ```
 
+### To serve the web UI
+
+```bash
+bun --hot server.ts
 ```
-run the command `bun run index.ts --from 2026-05-01 --to 2026-05-31` and categorize the output into sections: Mobile App updates, Site updates, API updates (both documentation and server changes that affect the API), Accessibility updates, Internationalization updates. write the output to a markdown file of that month+year with extension `.md`
-```
+
+Visit http://localhost:3000/
