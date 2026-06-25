@@ -5,6 +5,7 @@ const ORG = "lichess-org";
 const EXCLUDED_USERS = [
   "scala-steward",
   "dependabot[bot]",
+  "github-actions[bot]",
 ];
 
 const EXCLUDED_TITLE_PATTERNS = [
