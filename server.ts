@@ -5,7 +5,10 @@ import { formatChangelog } from "./src/formatter";
 
 const config = loadConfig();
 
+const isDev = Bun.env.NODE_ENV !== "production";
+
 Bun.serve({
+  port: isDev ? 3000 : 9091,
   routes: {
     "/": index,
     "/api/changelog": {
@@ -34,8 +37,5 @@ Bun.serve({
       },
     },
   },
-  development: {
-    hmr: true,
-    console: true,
-  },
+  development: isDev ? { hmr: true, console: true } : false,
 });

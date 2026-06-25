@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ghcr.io/lichess-org/changelog:latest
+    restart: unless-stopped
+    networks:
+      - frontend
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=frontend
+      - traefik.http.routers.changelog.rule=Host(`changelog.lichess.app`)
+      - traefik.http.routers.changelog.entrypoints=websecure
+      - traefik.http.routers.changelog.tls=true
+      - traefik.http.routers.changelog.tls.certresolver=myresolver
+      - traefik.http.services.changelog.loadbalancer.server.port=9091
+
+networks:
+  frontend:
+    external: true
