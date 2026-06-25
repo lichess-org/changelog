@@ -1,3 +1,4 @@
+import { readFileSync } from "fs";
 import type { Config } from "./types";
 
 const ORG = "lichess-org";
@@ -13,14 +14,22 @@ const EXCLUDED_TITLE_PATTERNS = [
   "New Crowdin updates",
 ];
 
-export function loadConfig(): Config {
-  const githubToken = Bun.env.GITHUB_TOKEN;
-  if (!githubToken) {
-    console.error("Error: GITHUB_TOKEN environment variable is required.");
-    console.error(
-      "Create a .env file with GITHUB_TOKEN=ghp_... or export it in your shell."
-    );
-    process.exit(1);
+function loadGithubToken(): string {
+  if (Bun.env.GITHUB_TOKEN) return Bun.env.GITHUB_TOKEN;
+
+  const secretFile = Bun.env.GITHUB_TOKEN_FILE;
+  if (secretFile) {
+    return readFileSync(secretFile, "utf-8").trim();
   }
+
+  console.error("Error: GITHUB_TOKEN or GITHUB_TOKEN_FILE is required.");
+  console.error(
+    "Create a .env file with GITHUB_TOKEN=ghp_... or export it in your shell."
+  );
+  process.exit(1);
+}
+
+export function loadConfig(): Config {
+  const githubToken = loadGithubToken();
   return { org: ORG, repoUrl: REPO_URL, githubToken, excludedUsers: EXCLUDED_USERS, excludedTitlePatterns: EXCLUDED_TITLE_PATTERNS };
 }

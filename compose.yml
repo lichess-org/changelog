@@ -4,6 +4,10 @@ services:
     restart: unless-stopped
     networks:
       - frontend
+    secrets:
+      - changelog_github_token
+    environment:
+      - GITHUB_TOKEN_FILE=/run/secrets/changelog_github_token
     labels:
       - traefik.enable=true
       - traefik.docker.network=frontend
@@ -19,6 +23,10 @@ services:
       - traefik.http.routers.changelog-outpost.tls.certresolver=myresolver
       - traefik.http.routers.changelog-outpost.priority=200
       - traefik.http.routers.changelog-outpost.service=authentik-server@file
+
+secrets:
+  changelog_github_token:
+    external: true
 
 networks:
   frontend:
