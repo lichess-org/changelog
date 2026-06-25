@@ -1,15 +1,6 @@
-# changelog
-
-To install dependencies:
-
 ```bash
+devenv shell
+
 bun install
+bun run index.ts --from 2026-05-01 --to 2026-05-31
 ```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.13. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
