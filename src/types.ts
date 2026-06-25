@@ -9,6 +9,7 @@ export interface MergedPR {
 
 export interface Config {
   org: string;
+  repoUrl: string;
   githubToken: string;
   excludedUsers: string[];
   excludedTitlePatterns: string[];

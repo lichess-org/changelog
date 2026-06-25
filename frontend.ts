@@ -5,10 +5,12 @@ const submitBtn = document.getElementById("submit") as HTMLButtonElement;
 const statusEl = document.getElementById("status") as HTMLDivElement;
 const resultEl = document.getElementById("result") as HTMLDivElement;
 const outputEl = document.getElementById("output") as HTMLDivElement;
+const titleEl = document.getElementById("title") as HTMLHeadingElement;
 const statPrs = document.getElementById("stat-prs") as HTMLDivElement;
 const statRepos = document.getElementById("stat-repos") as HTMLDivElement;
 const statContributors = document.getElementById("stat-contributors") as HTMLDivElement;
 const copyBtn = document.getElementById("copy") as HTMLButtonElement;
+const versionEl = document.getElementById("version") as HTMLElement;
 
 const today = new Date();
 const firstOfThisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -61,6 +63,17 @@ form.addEventListener("submit", async (e) => {
     submitBtn.disabled = false;
   }
 });
+
+fetch("/api/version")
+  .then((r) => r.json())
+  .then((data: { sha: string; repoUrl: string; org: string }) => {
+    titleEl.textContent = `${data.org} changelog generator`;
+    const link = document.createElement("a");
+    link.href = `${data.repoUrl}/commit/${data.sha}`;
+    link.textContent = data.sha.slice(0, 7);
+    link.target = "_blank";
+    versionEl.appendChild(link);
+  });
 
 copyBtn.addEventListener("click", async () => {
   const text = outputEl.textContent ?? "";

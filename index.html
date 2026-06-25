@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Changelog Generator</title>
+  <title>changelog generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -146,6 +146,23 @@
 
     .hidden { display: none; }
 
+    footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #484f58;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    footer a {
+      color: #484f58;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #8b949e;
+      text-decoration: underline;
+    }
+
     .spinner {
       display: inline-block;
       width: 14px;
@@ -163,7 +180,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>Changelog Generator</h1>
+    <h1 id="title">changelog generator</h1>
     <form id="form" class="form-row">
       <div class="field">
         <label for="from">From</label>
@@ -198,6 +215,7 @@
       </div>
       <div class="output" id="output"></div>
     </div>
+    <footer id="version"></footer>
   </div>
 
   <script type="module" src="./frontend.ts"></script>

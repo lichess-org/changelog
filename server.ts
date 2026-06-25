@@ -11,6 +11,7 @@ Bun.serve({
   port: isDev ? 3000 : 9091,
   routes: {
     "/": index,
+    "/api/version": () => Response.json({ sha: Bun.env.COMMIT_SHA ?? "dev", repoUrl: config.repoUrl, org: config.org }),
     "/api/changelog": {
       async POST(req) {
         const { from, to } = (await req.json()) as { from: string; to: string };

@@ -9,7 +9,9 @@ FROM base
 COPY --from=install /app/node_modules ./node_modules
 COPY . .
 
+ARG COMMIT_SHA=dev
 ENV NODE_ENV=production
+ENV COMMIT_SHA=${COMMIT_SHA}
 EXPOSE 9091
 
 CMD ["bun", "server.ts"]

@@ -1,6 +1,7 @@
 import type { Config } from "./types";
 
 const ORG = "lichess-org";
+const REPO_URL = "https://github.com/lichess-org/changelog";
 
 const EXCLUDED_USERS = [
   "scala-steward",
@@ -21,5 +22,5 @@ export function loadConfig(): Config {
     );
     process.exit(1);
   }
-  return { org: ORG, githubToken, excludedUsers: EXCLUDED_USERS, excludedTitlePatterns: EXCLUDED_TITLE_PATTERNS };
+  return { org: ORG, repoUrl: REPO_URL, githubToken, excludedUsers: EXCLUDED_USERS, excludedTitlePatterns: EXCLUDED_TITLE_PATTERNS };
 }
