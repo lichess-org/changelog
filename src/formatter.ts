@@ -22,7 +22,7 @@ export function formatChangelog(prs: MergedPR[]): string {
     repoPRs.sort((a, b) => b.mergedAt.localeCompare(a.mergedAt));
 
     const lines = repoPRs.map((pr) => {
-      return `  - ${pr.title} ([#${pr.number}](${pr.url})) by [@${pr.author}](https://github.com/${pr.author})`;
+      return `  - ${pr.title} ([#${pr.number}](${pr.url})) by [${pr.author}](https://github.com/${pr.author})`;
     });
 
     return `## ${repo}\n${lines.join("\n")}`;
