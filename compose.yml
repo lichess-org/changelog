@@ -7,11 +7,18 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=frontend
+      - traefik.http.services.changelog.loadbalancer.server.port=9091
       - traefik.http.routers.changelog.rule=Host(`changelog.lichess.app`)
       - traefik.http.routers.changelog.entrypoints=websecure
       - traefik.http.routers.changelog.tls=true
       - traefik.http.routers.changelog.tls.certresolver=myresolver
-      - traefik.http.services.changelog.loadbalancer.server.port=9091
+      - traefik.http.routers.changelog.middlewares=authentik@file
+      - traefik.http.routers.changelog-outpost.rule=Host(`changelog.lichess.app`) && PathPrefix(`/outpost.goauthentik.io`)
+      - traefik.http.routers.changelog-outpost.entrypoints=websecure
+      - traefik.http.routers.changelog-outpost.tls=true
+      - traefik.http.routers.changelog-outpost.tls.certresolver=myresolver
+      - traefik.http.routers.changelog-outpost.priority=200
+      - traefik.http.routers.changelog-outpost.service=authentik-server@file
 
 networks:
   frontend:
