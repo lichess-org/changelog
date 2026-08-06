@@ -1,6 +1,6 @@
 import { parseArgs } from "util";
 import { loadConfig } from "./src/config";
-import { fetchMergedPRs } from "./src/github";
+import { fetchMergedPRs, fetchDirectCommits } from "./src/github";
 import { formatChangelog } from "./src/formatter";
 
 const { values } = parseArgs({
@@ -31,10 +31,17 @@ console.error(
   `Fetching merged PRs for ${config.org} from ${dateRange.from} to ${dateRange.to}...`
 );
 
+const onProgress = (event: { type: "status" | "warning"; message: string }) => {
+  console.error(event.type === "warning" ? `Warning: ${event.message}` : event.message);
+};
+
 try {
-  const prs = await fetchMergedPRs(config, dateRange);
-  console.error(`Found ${prs.length} merged pull request(s).`);
-  console.log(formatChangelog(prs));
+  const [prs, directCommits] = await Promise.all([
+    fetchMergedPRs(config, dateRange, onProgress),
+    fetchDirectCommits(config, dateRange, onProgress),
+  ]);
+  console.error(`Found ${prs.length} merged pull request(s) and ${directCommits.length} direct commit(s).`);
+  console.log(formatChangelog(prs, directCommits));
 } catch (error) {
   if (error instanceof Error) {
     if (error.message.includes("Bad credentials")) {

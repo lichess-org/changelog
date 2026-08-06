@@ -7,6 +7,15 @@ export interface MergedPR {
   url: string;
 }
 
+export interface DirectCommit {
+  repo: string;
+  sha: string;
+  message: string;
+  author: string;
+  committedAt: string;
+  url: string;
+}
+
 export interface Config {
   org: string;
   repoUrl: string;
@@ -19,3 +28,9 @@ export interface DateRange {
   from: string;
   to: string;
 }
+
+export type ProgressEvent =
+  | { type: "status"; message: string }
+  | { type: "warning"; message: string };
+
+export type ProgressCallback = (event: ProgressEvent) => void;

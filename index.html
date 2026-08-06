@@ -16,7 +16,7 @@
     }
 
     .container {
-      max-width: 800px;
+      max-width: 1600px;
       margin: 0 auto;
     }
 
@@ -113,12 +113,6 @@
       margin-top: 0.25rem;
     }
 
-    .output-header {
-      display: flex;
-      justify-content: end;
-      margin-bottom: 0.5rem;
-    }
-
     .status {
       font-size: 0.85rem;
       color: #8b949e;
@@ -126,6 +120,78 @@
     }
 
     .status.error { color: #f85149; }
+
+    .warnings {
+      font-size: 0.8rem;
+      color: #e3b341;
+      background: #3b2c00;
+      border: 1px solid #9e6a03;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .warnings-title {
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+
+    .warnings ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .output-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .output-col-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .output-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .view-toggle-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.375rem 0.625rem;
+      background: #161b22;
+      color: #8b949e;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .view-toggle-btn:not(:first-child) { border-left: 1px solid #30363d; }
+    .view-toggle-btn:hover { background: #21262d; color: #e6edf3; }
+    .view-toggle-btn.active { background: #30363d; color: #e6edf3; }
 
     .output {
       font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
@@ -139,6 +205,47 @@
       word-break: break-word;
       min-height: 200px;
       color: #e6edf3;
+    }
+
+    .output-rendered {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      min-height: 200px;
+      color: #e6edf3;
+      overflow-wrap: break-word;
+    }
+
+    .output-rendered h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .output-rendered h2:first-child { margin-top: 0; }
+
+    .output-rendered ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .output-rendered li { margin-bottom: 0.25rem; }
+
+    .output-rendered p { margin-bottom: 0.5rem; }
+    .output-rendered p:last-child { margin-bottom: 0; }
+
+    .output-rendered a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    .output-rendered a:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .output-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .hidden { display: none; }
@@ -190,13 +297,24 @@
       <button type="submit" class="btn-primary" id="submit">Generate</button>
     </form>
 
-    <div id="status" class="status hidden"></div>
+    <div id="status" class="status hidden">
+      <span class="spinner" id="spinner"></span><span id="status-text"></span>
+    </div>
+
+    <div id="warnings" class="warnings hidden">
+      <div class="warnings-title">⚠ Issues encountered</div>
+      <ul id="warnings-list"></ul>
+    </div>
 
     <div id="result" class="hidden">
       <div class="stats">
         <div>
           <div class="stat-value" id="stat-prs"></div>
           <div class="stat-label">pull requests</div>
+        </div>
+        <div>
+          <div class="stat-value" id="stat-commits"></div>
+          <div class="stat-label">direct commits</div>
         </div>
         <div>
           <div class="stat-value" id="stat-repos"></div>
@@ -207,10 +325,36 @@
           <div class="stat-label">contributors</div>
         </div>
       </div>
-      <div class="output-header">
-        <button class="btn-copy" id="copy">Copy</button>
+      <div class="output-grid">
+        <div class="output-col">
+          <div class="output-col-header">
+            <div class="output-col-title">Pull Requests</div>
+            <div class="output-col-actions">
+              <div class="view-toggle" id="prs-view-toggle">
+                <button type="button" class="view-toggle-btn" data-view="markdown">Markdown</button>
+                <button type="button" class="view-toggle-btn active" data-view="visual">Visual</button>
+              </div>
+              <button class="btn-copy" id="copy-prs">Copy</button>
+            </div>
+          </div>
+          <pre class="output hidden" id="output-prs"></pre>
+          <div class="output-rendered" id="output-prs-rendered"></div>
+        </div>
+        <div class="output-col">
+          <div class="output-col-header">
+            <div class="output-col-title">Direct Commits</div>
+            <div class="output-col-actions">
+              <div class="view-toggle" id="commits-view-toggle">
+                <button type="button" class="view-toggle-btn" data-view="markdown">Markdown</button>
+                <button type="button" class="view-toggle-btn active" data-view="visual">Visual</button>
+              </div>
+              <button class="btn-copy" id="copy-commits">Copy</button>
+            </div>
+          </div>
+          <pre class="output hidden" id="output-commits"></pre>
+          <div class="output-rendered" id="output-commits-rendered"></div>
+        </div>
       </div>
-      <div class="output" id="output"></div>
     </div>
     <footer id="version"></footer>
   </div>
