@@ -49,7 +49,7 @@ export async function fetchMergedPRs(
 
   onProgress?.({ type: "status", message: `Searching merged pull requests in ${config.org}…` });
 
-  const query = `is:pr is:merged org:${config.org} merged:${dateRange.from}..${dateRange.to}`;
+  const query = `is:pr is:merged is:public org:${config.org} merged:${dateRange.from}..${dateRange.to}`;
 
   const results = await octokit.paginate(
     octokit.rest.search.issuesAndPullRequests,
@@ -91,6 +91,7 @@ export async function fetchDirectCommits(
 
   const repos = await octokit.paginate(octokit.rest.repos.listForOrg, {
     org: config.org,
+    type: "public",
     per_page: 100,
   });
 
