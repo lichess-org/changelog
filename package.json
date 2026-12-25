@@ -7,9 +7,9 @@
     "@types/bun": "latest"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "octokit": "^5.0.5"
+    "octokit": "^5.0.7"
   }
 }
